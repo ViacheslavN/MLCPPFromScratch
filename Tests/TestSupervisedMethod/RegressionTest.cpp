@@ -14,35 +14,35 @@ void TRegressionTestSimple<TModel, TMatrix, TVector>::Test(const std::string& fi
    try
    {
 
-        Log.Info("Loading data from CSV files... ");
+     //   Log.Info("Loading data from CSV files... ");
         ML::data::ICSVFilePtr ptrFile =  ML::data::CCSVFile::Open(fileCVSPath);
-        ML::data::CCSVPrinter::Head(ptrFile, 3);
+    //    ML::data::CCSVPrinter::Head(ptrFile, 3);
 
         TMatrix X;
         TVector Y;
 
-        Log.Info("Creating matrix and vector... ");
+      //  Log.Info("Creating matrix and vector... ");
         ptrFile->CreateMatrixDrop({"Sales"}, X);
         ptrFile->CreateVector("Sales", Y);
 
-        Log.Info("Features:");
-        ML::data::CCSVPrinter::Head(X);
+   //     Log.Info("Features:");
+    //    ML::data::CCSVPrinter::Head(X);
 
-        Log.Info("Splitting:");
+    //    Log.Info("Splitting:");
         ML::data::TSplit<double, double> splitData =  ML::data::CSplitting::Split(X,Y);
 
-        Log.Info("Train data:");
-        ML::data::CCSVPrinter::Head(splitData.train.x);
+   //     Log.Info("Train data:");
+    //    ML::data::CCSVPrinter::Head(splitData.train.x);
 
-        Log.Info("Test data:");
-        ML::data::CCSVPrinter::Head(splitData.test.x);
+  //      Log.Info("Test data:");
+    //    ML::data::CCSVPrinter::Head(splitData.test.x);
 
-        Log.Info("Fitting:");
+   //     Log.Info("Fitting:");
 
         TModel model;
         model.Fit(splitData.train.x, splitData.train.y);
 
-        Log.Info("Predicting:");
+    //    Log.Info("Predicting:");
         ML::numerics::CVector y_pred = model.Predict(splitData.test.x);
 
         double MAE =  ML::evaluation::CRegressionMetrics::MAE(splitData.test.y,y_pred);
@@ -70,3 +70,35 @@ template class TRegressionTestSimple<ML::supervised::CRidgeRegression, ML::numer
 template class TRegressionTestSimple<ML::supervised::CLassoRegression, ML::numerics::CMatrix, ML::numerics::CVector>;
 
 
+void SimpleRegressionTest() {
+    try {
+
+
+        Log.Info("Linear Regression Test:");
+
+        TRegressionTestSimpleLinearRegression linearRegressionTest;
+        linearRegressionTest.Test(TEST_DATA_DIR"/Advertising.csv");
+
+
+        Log.Info("KNN Regression Test:");
+        TRegressionTestSimpleKNNRegressor  KNNRegressor;
+        KNNRegressor.Test(TEST_DATA_DIR"/Advertising.csv");
+
+        Log.Info("Decision Regression Test:");
+        TRegressionTestSimpleDecisionTreeRegressor  DecisionTreeRegressor;
+        DecisionTreeRegressor.Test(TEST_DATA_DIR"/Advertising.csv");
+
+        Log.Info("Rindge Regression Test:");
+        TRegressionTestSimpleRidgeRegression ridgeRegression;
+        ridgeRegression.Test(TEST_DATA_DIR"/Advertising.csv");
+
+        Log.Info("Lasso Regression Test:");
+        TRegressionTestSimpleLassoRegression lassoRegression;
+        lassoRegression.Test(TEST_DATA_DIR"/Advertising.csv");
+
+
+    }
+    catch (std::exception& e) {
+        CommonLib::CExcBase::RegenExc("SimpleRegressionTest Failed", e);
+    }
+}

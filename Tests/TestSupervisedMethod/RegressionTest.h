@@ -17,6 +17,8 @@ class TRegressionTestSimple {
 
 };
 
+void SimpleRegressionTest();
+
 
 typedef TRegressionTestSimple< ML::supervised::CLinearRegression,  ML::numerics::CMatrix ,  ML::numerics::CVector> TRegressionTestSimpleLinearRegression;
 typedef TRegressionTestSimple< ML::supervised::CKNNRegressor,  ML::numerics::CMatrix ,  ML::numerics::CVector> TRegressionTestSimpleKNNRegressor;

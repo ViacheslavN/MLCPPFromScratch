@@ -134,6 +134,12 @@ namespace CommonLib
 		{
 			Info(format, str_utils::AStrFrom(arg1), str_utils::AStrFrom(arg2), str_utils::AStrFrom(arg3), str_utils::AStrFrom(arg4));
 		}
+
+		template<class TArg1, class TArg2, class TArg3, class TArg4, class TArg5>
+		void InfoT(const std::string& format, const TArg1& arg1, const TArg2& arg2, const TArg3& arg3, const TArg4& arg4, const TArg5& arg5)
+		{
+			Info(format, str_utils::AStrFrom(arg1), str_utils::AStrFrom(arg2), str_utils::AStrFrom(arg3), str_utils::AStrFrom(arg4), str_utils::AStrFrom(arg5));
+		}
 		
 		virtual void Error(const std::string& msg);
 		virtual void Error(const std::string& format, const std::string& msg);
